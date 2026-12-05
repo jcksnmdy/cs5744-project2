@@ -11,7 +11,7 @@
   <div>CS 5744 / PROJECT 2</div>
   <h1>IT Help Desk — Test Plan</h1>
   <p>Independent verification and validation · Fall 2026</p>
-  <div class="group">Group 10</div>
+  <div class="group">Group [##]</div>
 </header>
 <nav><a href="index.html" aria-current="page">Test scope</a><a href="integration.html">Integration builds</a><a href="procedures.html">Test procedures</a><a href="validation.html">Validation</a></nav>
 <main>
@@ -28,35 +28,32 @@ Cases (UC-1 to UC-8), and the Requirements Matrix that maps requirements to comp
 
 <h3>Components under test</h3>
 <p>The design is a layered, single-application architecture with one shared relational database.</p>
-<div class="table"><table><thead><tr><th scope="col">ID</th><th scope="col">Component</th><th scope="col">Responsibility</th></tr></thead><tbody><tr><td>C-1</td><td>Web Interface</td><td>Presentational layer</td></tr><tr><td>C-2</td><td>Access Control</td><td>Authorization and permission enforcement</td></tr><tr><td>C-3</td><td>Ticket Logic</td><td>Ticket lifecycle and workflow</td></tr><tr><td>C-4</td><td>Asset Logic</td><td>Asset records and relationships</td></tr><tr><td>C-5</td><td>History Logic</td><td>Change history tracking</td></tr><tr><td>C-6</td><td>Database</td><td>Shared relational data storage</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th scope="col">ID</th><th scope="col">Component</th><th scope="col">Responsibility</th></tr></thead><tbody><tr><td>C-1</td><td>Web Interface</td><td>Presentation layer for end users, support staff, technicians and administrators</td></tr><tr><td>C-2</td><td>Access Control</td><td>Checks every request against the user's role and permitted records</td></tr><tr><td>C-3</td><td>Ticket Management</td><td>Ticket creation, triage, lifecycle (Open → Assigned → Resolved / Unresolved), comments</td></tr><tr><td>C-4</td><td>Asset Management</td><td>Asset records, asset-to-user assignment, ticket-to-asset links</td></tr><tr><td>C-5</td><td>Ticket History</td><td>Change log for status, priority, assignment and comments</td></tr><tr><td>C-6</td><td>Relational Database</td><td>Shared persistence; a ticket change and its history entry are saved in one transaction</td></tr></tbody></table></div>
 
 <h3>Functional scope</h3>
-<div class="table"><table><thead><tr><th scope="col">Area</th><th scope="col">Requirements</th><th scope="col">Use cases</th><th scope="col">What is tested</th></tr></thead><tbody><tr><td>Ticket submission and viewing</td><td>FR-1, FR-2</td><td>UC-1, UC-2</td><td>Submission, ownership, and access-controlled viewing</td></tr><tr><td>Triage and assignment</td><td>FR-3 to FR-5</td><td>UC-3, UC-4</td><td>Category, priority, routing, and technician assignment</td></tr><tr><td>Technician workflow</td><td>FR-6, FR-7</td><td>UC-5, UC-6</td><td>Comments, status changes, resolution, and escalation</td></tr><tr><td>History and assets</td><td>FR-8 to FR-12</td><td>UC-7</td><td>History integrity and ticket-asset relationships</td></tr><tr><td>Reporting</td><td>FR-13</td><td>UC-8</td><td>Escalated-ticket reporting</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th scope="col">Area</th><th scope="col">Requirements</th><th scope="col">Use cases</th><th scope="col">What is tested</th></tr></thead><tbody><tr><td>Ticket submission and viewing</td><td>FR-1, FR-2</td><td>UC-1, UC-2</td><td>End users submit issues and service requests and see the status of their own tickets.</td></tr><tr><td>Triage and routing</td><td>FR-3, FR-4, FR-5</td><td>UC-3</td><td>Support staff set category and priority and assign a technician; assignment moves the ticket to Assigned.</td></tr><tr><td>Technician workflow</td><td>FR-6, FR-7</td><td>UC-4</td><td>Status updates, comments and troubleshooting notes, and Resolved or Unresolved outcomes.</td></tr><tr><td>Ticket history</td><td>FR-8</td><td>UC-5</td><td>Every status, priority, assignment and comment change is logged and can be reviewed in order.</td></tr><tr><td>Asset tracking</td><td>FR-9, FR-10, FR-11, FR-12</td><td>UC-6, UC-7</td><td>Asset records, asset-to-user assignment, linking a ticket to at most one asset, and the asset's support history.</td></tr><tr><td>Role-based access</td><td>FR-13</td><td>UC-8</td><td>Each of the four roles reaches only its permitted functions and records.</td></tr><tr><td>Escalation flag</td><td>Scope statement, CA-1</td><td>UC-4</td><td>Unresolved tickets can be flagged for escalation; Tier 2/3 handling itself is out of scope.</td></tr></tbody></table></div>
 
-<h3>Quality and performance scope</h3>
-<div class="table"><table><thead><tr><th scope="col">Requirement</th><th scope="col">How it is tested</th></tr></thead><tbody><tr><td>QR-1 Integrity</td><td>Role and operation permission matrix; denied operations</td></tr><tr><td>QR-2 Consistency</td><td>Atomic writes and repeatable state comparisons</td></tr><tr><td>QR-3 Recovery</td><td>Database and process failure scenarios</td></tr><tr><td>QR-4 Maintainability</td><td>Component and configuration inspection</td></tr><tr><td>QR-5 Usability</td><td>Representative role-based user scenarios</td></tr><tr><td>QR-6 Performance</td><td>Baseline workload and response-time checks</td></tr></tbody></table></div>
+<h3>Quality scope</h3>
+<div class="table"><table><thead><tr><th scope="col">Requirement</th><th scope="col">How it is tested</th></tr></thead><tbody><tr><td>QR-1 Integrity</td><td>Each role can only reach its permitted functions and records (B5, V9, V10).</td></tr><tr><td>QR-2 Reliability</td><td>Records stay correct after updates, invalid input and a system restart (B1–B4, V11).</td></tr><tr><td>QR-3 Usability</td><td>Each user group walks through its main task on the complete system (V12).</td></tr><tr><td>QR-4, QR-5 Maintainability and flexibility</td><td>A new ticket category and asset type are added and used without breaking existing workflows (V13).</td></tr><tr><td>QR-6 Testability</td><td>Shown by the build plan itself: each build is tested with the later components stubbed out.</td></tr></tbody></table></div>
+<p>The design gives no performance targets, so performance testing is out of scope for this plan.</p>
 
-<h3>Internal design characteristics</h3>
-<p>These decisions from the High-Level Design and Design Rationale are specifically targeted by integration tests:</p>
+<h3>Design characteristics tested</h3>
 <ul>
-  <li><strong>Atomic ticket and history writes (DD-2):</strong> a ticket change and its history entry commit together or not at all.</li>
-  <li><strong>Ticket lifecycle:</strong> Open → Assigned → Resolved / Unresolved. Comments and priority changes must not change state.</li>
-  <li><strong>Access check on every request (DD-3):</strong> no ticket or asset operation is reachable without passing through C-2.</li>
-  <li><strong>Zero or one asset per ticket (DD-4).</strong></li>
-  <li><strong>Shared relational schema (DD-1, DD-2):</strong> changes made by one module must not corrupt another module's records.</li>
-  <li><strong>Data-driven configuration (DD-7):</strong> categories, asset types and access policies come from configuration.</li>
-  <li><strong>Single database (DD-5):</strong> when C-6 is unavailable, the system must fail cleanly, with no false confirmations or partial records.</li>
+  <li><strong>Ticket lifecycle:</strong> Open → Assigned → Resolved / Unresolved. Comments and priority changes do not change the status.</li>
+  <li><strong>History:</strong> every ticket change creates a history entry.</li>
+  <li><strong>One asset per ticket:</strong> a ticket links to zero or one asset.</li>
+  <li><strong>Role checks:</strong> every request is checked against the user's role.</li>
 </ul>
 
 <h3>Exclusions</h3>
 <p>Unit testing, Tier 2/3 resolution workflows (CA-1), full ITSM features outside the design such as SLAs and
-notifications (CA-2), security penetration testing, specific test data, expected results, actual results, schedules and
+notifications (CA-2), performance and security testing, specific test data, expected results, actual results, schedules and
 staffing are excluded.</p>
 
 <h3>IV&amp;V observations on the design</h3>
 <p>Writing this plan exposed gaps in the design that affect testing. Each one has a working assumption so the tests can
 proceed; the design team should confirm them before test data is written.</p>
-<div class="table"><table><thead><tr><th scope="col">#</th><th scope="col">Observation</th><th scope="col">Working assumption</th></tr></thead><tbody><tr><td>O-1</td><td>Component numbering differs between some design artifacts.</td><td>These test component IDs are the working names for this plan.</td></tr><tr><td>O-2</td><td>Permission details are not fully specified.</td><td>The role-operation matrix in the procedures is used as the proposed policy.</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th scope="col">#</th><th scope="col">Observation</th><th scope="col">Working assumption</th></tr></thead><tbody><tr><td>O-1</td><td>Component numbering differs between pages. The Design Rationale lists C-2 as Ticket Management and C-3 as Access Control; the High-Level Design and Requirements Matrix use C-2 for Access Control.</td><td>Follow the Requirements Matrix (C-2 Access Control, C-3 Ticket Management, C-4 Asset Management, C-5 Ticket History).</td></tr><tr><td>O-2</td><td>No quality requirement has a measurable target.</td><td>Quality tests are pass/fail against stated behavior; performance is not tested.</td></tr><tr><td>O-3</td><td>The lifecycle does not say whether Resolved or Unresolved tickets can be reopened, or whether an Assigned ticket can be reassigned.</td><td>Reassignment while Assigned is allowed; Resolved and Unresolved are terminal. Illegal transitions must be rejected.</td></tr><tr><td>O-4</td><td>Record-level permissions ("permitted records") are mentioned but not defined.</td><td>End users see only their own tickets; technicians update only tickets assigned to them.</td></tr><tr><td>O-5</td><td>Linking a second asset to an already-linked ticket is not specified.</td><td>The request is rejected; the existing link must be removed first.</td></tr><tr><td>O-6</td><td>The Requirements Matrix does not route FR-8 or FR-11 through C-2, although the design says every operation is access-checked.</td><td>These operations are tested for access checks anyway (B5).</td></tr><tr><td>O-7</td><td>Escalation is in the scope statement but has no FR of its own.</td><td>Treated as part of FR-6 (setting a ticket Unresolved) and tested in B5 and V5.</td></tr></tbody></table></div>
 
 </main>
 <footer>Project 2 · Proposed test specification · No tests executed · Source design: <a href="https://sites.google.com/vt.edu/cs5744project1/home">IT Help Desk Ticketing System (Project 1)</a></footer>

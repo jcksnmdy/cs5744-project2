@@ -11,13 +11,80 @@
   <div>CS 5744 / PROJECT 2</div>
   <h1>IT Help Desk — Test Plan</h1>
   <p>Independent verification and validation · Fall 2026</p>
-  <div class="group">Group 10</div>
+  <div class="group">Group [##]</div>
 </header>
 <nav><a href="index.html">Test scope</a><a href="integration.html">Integration builds</a><a href="procedures.html" aria-current="page">Test procedures</a><a href="validation.html">Validation</a></nav>
 <main>
 
 <h2>Test procedures</h2>
-<p>Each build has a purpose, its test environment, the overhead software that must be built, and test case skeletons.</p>
+<p>Each build lists its purpose, test environment, the drivers and stubs it needs, and its test cases. Each build has
+basic workflow tests plus edge cases (marked <em>Edge</em>). Test data, expected results and actual results are
+left out.</p>
+<div class="subnav"><a href="#b1">B1 Intake</a><a href="#b2">B2 Triage</a><a href="#b3">B3 Technician &amp; history</a><a href="#b4">B4 Assets</a><a href="#b5">B5 Access &amp; complete</a></div>
+
+<section id="b1">
+<h3>B1 — Ticket intake and storage</h3>
+<p><strong>Purpose:</strong> Make sure a submitted ticket is saved with an Open status and an initial history entry, and that the end user can see it.</p>
+<p><strong>Requirements exercised:</strong> FR-1, FR-2, FR-8</p>
+<p><strong>Environment:</strong> Test copy of the application and database; submission form and ticket views; C-3, C-5 and C-6.</p>
+<p><strong>Overhead software:</strong></p>
+<div class="table"><table><thead><tr><th scope="col">Item</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody><tr><td>Test driver</td><td>Driver</td><td>Submits tickets through the form or API and checks what was saved.</td></tr><tr><td>Access Control stub</td><td>Stub</td><td>Stands in for C-2 and allows every request.</td></tr><tr><td>Asset Management stub</td><td>Stub</td><td>Stands in for C-4 and returns a fixed set of assets.</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th scope="col">Case</th><th scope="col">Focus</th><th scope="col">Covers</th><th scope="col">Procedure skeleton</th></tr></thead><tbody><tr><td><strong>I1.1</strong></td><td>Submit ticket</td><td>FR-1, FR-8</td><td><ol class="steps"><li>Submit a technical issue and a service request</li><li>Check each is saved with Open status and one history entry</li></ol></td></tr><tr><td><strong>I1.2</strong></td><td>View own tickets</td><td>FR-2</td><td><ol class="steps"><li>As an end user, open the ticket list and one ticket</li><li>Check the status and details match what was saved</li></ol></td></tr><tr><td><strong>I1.3</strong></td><td>Saved after restart</td><td>QR-2</td><td><ol class="steps"><li>Submit a ticket</li><li>Restart the application</li><li>Check the ticket is still there</li></ol></td></tr><tr><td><strong>I1.4</strong></td><td><em>Edge:</em> missing fields</td><td>FR-1</td><td><ol class="steps"><li>Submit with required fields left blank</li><li>Check an error is shown and no ticket is created</li></ol></td></tr><tr><td><strong>I1.5</strong></td><td><em>Edge:</em> unusual input</td><td>FR-1</td><td><ol class="steps"><li>Submit a very long description and one with special characters</li><li>Check it is either saved correctly or rejected with a clear message</li></ol></td></tr><tr><td><strong>I1.6</strong></td><td><em>Edge:</em> no tickets yet</td><td>FR-2</td><td><ol class="steps"><li>Open the ticket list as a new end user</li><li>Check an empty list is shown without errors</li></ol></td></tr></tbody></table></div>
+
+</section>
+<section id="b2">
+<h3>B2 — Triage and assignment</h3>
+<p><strong>Purpose:</strong> Make sure support staff can categorize, prioritize and assign tickets, and that assigning moves a ticket to Assigned.</p>
+<p><strong>Requirements exercised:</strong> FR-3, FR-4, FR-5, FR-8</p>
+<p><strong>Environment:</strong> Build 1 environment plus the staff queue and test technician accounts.</p>
+<p><strong>Overhead software:</strong></p>
+<div class="table"><table><thead><tr><th scope="col">Item</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody><tr><td>Test driver</td><td>Driver</td><td>Extended with triage and assignment actions.</td></tr><tr><td>Access Control and Asset stubs</td><td>Stub</td><td>Same as B1.</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th scope="col">Case</th><th scope="col">Focus</th><th scope="col">Covers</th><th scope="col">Procedure skeleton</th></tr></thead><tbody><tr><td><strong>I2.1</strong></td><td>Category and priority</td><td>FR-3, FR-4, FR-8</td><td><ol class="steps"><li>Set a ticket's category and priority, then change the priority</li><li>Check the values are saved, the status is still Open, and history shows each change</li></ol></td></tr><tr><td><strong>I2.2</strong></td><td>Assign technician</td><td>FR-5, FR-8</td><td><ol class="steps"><li>Assign a ticket to a technician</li><li>Check it shows as Assigned and appears in the technician's queue</li></ol></td></tr><tr><td><strong>I2.3</strong></td><td>Reassign</td><td>FR-5</td><td><ol class="steps"><li>Assign the ticket to a different technician</li><li>Check it moves between the two queues and history shows both</li></ol></td></tr><tr><td><strong>I2.4</strong></td><td><em>Edge:</em> invalid values</td><td>FR-3, FR-5</td><td><ol class="steps"><li>Try a category that does not exist and a technician that does not exist</li><li>Check both are rejected and the ticket is unchanged</li></ol></td></tr><tr><td><strong>I2.5</strong></td><td><em>Edge:</em> closed ticket</td><td>FR-5</td><td><ol class="steps"><li>Try to assign a ticket that is already Resolved</li><li>Check it is rejected</li></ol></td></tr><tr><td><strong>I2.6</strong></td><td><em>Edge:</em> empty queue</td><td>FR-3</td><td><ol class="steps"><li>Open the staff queue when there are no new tickets</li><li>Check an empty queue is shown without errors</li></ol></td></tr></tbody></table></div>
+
+</section>
+<section id="b3">
+<h3>B3 — Technician workflow and history</h3>
+<p><strong>Purpose:</strong> Make sure technicians can work, comment on and close tickets, and that the full history is correct.</p>
+<p><strong>Requirements exercised:</strong> FR-6, FR-7, FR-8</p>
+<p><strong>Environment:</strong> Build 2 environment plus the technician ticket view and history view.</p>
+<p><strong>Overhead software:</strong></p>
+<div class="table"><table><thead><tr><th scope="col">Item</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody><tr><td>Test driver</td><td>Driver</td><td>Extended with status, comment and history actions.</td></tr><tr><td>Access Control and Asset stubs</td><td>Stub</td><td>Same as B1.</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th scope="col">Case</th><th scope="col">Focus</th><th scope="col">Covers</th><th scope="col">Procedure skeleton</th></tr></thead><tbody><tr><td><strong>I3.1</strong></td><td>Comments</td><td>FR-7, FR-8</td><td><ol class="steps"><li>Add several comments to an assigned ticket</li><li>Check they are saved in order and the status does not change</li></ol></td></tr><tr><td><strong>I3.2</strong></td><td>Resolve</td><td>FR-6, FR-8</td><td><ol class="steps"><li>Mark an assigned ticket Resolved</li><li>Check the status and history</li></ol></td></tr><tr><td><strong>I3.3</strong></td><td>Unresolved</td><td>FR-6, FR-8</td><td><ol class="steps"><li>Mark a different assigned ticket Unresolved</li><li>Check the status and history</li></ol></td></tr><tr><td><strong>I3.4</strong></td><td>Full history</td><td>FR-8</td><td><ol class="steps"><li>Take one ticket through submit, triage, assign, comment and resolve</li><li>Check every step appears in the history, in order, with who did it</li></ol></td></tr><tr><td><strong>I3.5</strong></td><td><em>Edge:</em> skipping steps</td><td>FR-6, O-3</td><td><ol class="steps"><li>Try to resolve a ticket that is still Open, and to edit a Resolved ticket</li><li>Check both are rejected and the ticket is unchanged</li></ol></td></tr><tr><td><strong>I3.6</strong></td><td><em>Edge:</em> empty comment</td><td>FR-7</td><td><ol class="steps"><li>Submit a blank comment</li><li>Check it is rejected</li></ol></td></tr></tbody></table></div>
+
+</section>
+<section id="b4">
+<h3>B4 — Asset integration</h3>
+<p><strong>Purpose:</strong> Make sure assets can be tracked, assigned to users and linked to tickets, and that each asset's support history is correct.</p>
+<p><strong>Requirements exercised:</strong> FR-9, FR-10, FR-11, FR-12</p>
+<p><strong>Environment:</strong> Build 3 environment plus Asset Management (C-4) and sample assets.</p>
+<p><strong>Overhead software:</strong></p>
+<div class="table"><table><thead><tr><th scope="col">Item</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody><tr><td>Test driver</td><td>Driver</td><td>Extended with asset actions.</td></tr><tr><td>Access Control stub</td><td>Stub</td><td>Same as B1. The asset stub is removed.</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th scope="col">Case</th><th scope="col">Focus</th><th scope="col">Covers</th><th scope="col">Procedure skeleton</th></tr></thead><tbody><tr><td><strong>I4.1</strong></td><td>Create asset</td><td>FR-9</td><td><ol class="steps"><li>Add an asset</li><li>Check it is saved</li></ol></td></tr><tr><td><strong>I4.2</strong></td><td>Assign asset</td><td>FR-10</td><td><ol class="steps"><li>Assign an asset to a user, then reassign it</li><li>Check the current holder is correct after each step</li></ol></td></tr><tr><td><strong>I4.3</strong></td><td>Link ticket to asset</td><td>FR-11, FR-8</td><td><ol class="steps"><li>Link a ticket to an asset</li><li>Check the link shows from both the ticket and the asset, and in the ticket history</li></ol></td></tr><tr><td><strong>I4.4</strong></td><td>Asset history</td><td>FR-12</td><td><ol class="steps"><li>Link several tickets to one asset and resolve them</li><li>Check the asset's history lists all of them</li></ol></td></tr><tr><td><strong>I4.5</strong></td><td><em>Edge:</em> duplicate asset</td><td>FR-9, CA-4</td><td><ol class="steps"><li>Add an asset with an ID that already exists</li><li>Check it is rejected</li></ol></td></tr><tr><td><strong>I4.6</strong></td><td><em>Edge:</em> second asset</td><td>FR-11, O-5</td><td><ol class="steps"><li>Link a second asset to a ticket that already has one</li><li>Check it is rejected and the first link is kept</li></ol></td></tr><tr><td><strong>I4.7</strong></td><td><em>Edge:</em> missing asset</td><td>FR-11</td><td><ol class="steps"><li>Link a ticket to an asset that does not exist</li><li>Check it is rejected and the ticket is unchanged</li></ol></td></tr><tr><td><strong>I4.8</strong></td><td><em>Edge:</em> asset with no tickets</td><td>FR-12</td><td><ol class="steps"><li>Open the history of a new asset</li><li>Check an empty history is shown without errors</li></ol></td></tr></tbody></table></div>
+
+</section>
+<section id="b5">
+<h3>B5 — Access control, escalation and complete integration</h3>
+<p><strong>Purpose:</strong> Replace the access stub with the real Access Control (C-2) and check that each role can do only what it should. Also test escalation and full workflows through the web interface. This is the build used for validation.</p>
+<p><strong>Requirements exercised:</strong> FR-13, QR-1, escalation, and FR-1 – FR-12 again</p>
+<p><strong>Environment:</strong> Full system on a test server with test accounts for every role.</p>
+<p><strong>Overhead software:</strong></p>
+<div class="table"><table><thead><tr><th scope="col">Item</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody><tr><td>Browser test driver</td><td>Driver</td><td>Logs in as each role and runs the workflows through the web interface.</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th scope="col">Case</th><th scope="col">Focus</th><th scope="col">Covers</th><th scope="col">Procedure skeleton</th></tr></thead><tbody><tr><td><strong>I5.1</strong></td><td>Role permissions</td><td>FR-13, QR-1</td><td><ol class="steps"><li>For each row of the table below, sign in as each role and try the action</li><li>Check it is allowed or denied as the table says</li></ol></td></tr><tr><td><strong>I5.2</strong></td><td>Role changes</td><td>FR-13, UC-8</td><td><ol class="steps"><li>As an administrator, change a user's role</li><li>Check the user's access changes</li></ol></td></tr><tr><td><strong>I5.3</strong></td><td>Escalation</td><td>FR-6</td><td><ol class="steps"><li>Mark a ticket Unresolved and flag it for escalation</li><li>Check the flag and the history</li></ol></td></tr><tr><td><strong>I5.4</strong></td><td>Complete workflow</td><td>FR-1 – FR-12</td><td><ol class="steps"><li>Submit, triage, assign, comment, link an asset and resolve a ticket, each step as the right role</li></ol></td></tr><tr><td><strong>I5.5</strong></td><td><em>Edge:</em> other people's records</td><td>FR-2, FR-6, O-4</td><td><ol class="steps"><li>An end user opens another user's ticket; a technician updates a ticket not assigned to them</li><li>Check both are denied</li></ol></td></tr><tr><td><strong>I5.6</strong></td><td><em>Edge:</em> no role or logged out</td><td>FR-13, CA-6</td><td><ol class="steps"><li>Try actions as a user with no role, after logging out, and after the session times out</li><li>Check all are denied</li></ol></td></tr><tr><td><strong>I5.7</strong></td><td><em>Edge:</em> editing history</td><td>FR-8</td><td><ol class="steps"><li>As each role, try to edit or delete a history entry</li><li>Check all are denied</li></ol></td></tr><tr><td><strong>I5.8</strong></td><td>Regression</td><td>FR-1 – FR-12</td><td><ol class="steps"><li>Rerun the B1–B4 tests, each as the role that should perform it</li><li>Check the results match</li></ol></td></tr></tbody></table></div>
+
+<h4>Who can do what (used by I5.1)</h4>
+<p>✓ = allowed, – = denied. "Own" and "assigned" follow observation O-4.</p>
+<div class="table"><table class="matrix"><thead><tr><th>Operation</th><th>End user</th><th>Support staff</th><th>Technician</th><th>Administrator</th></tr></thead><tbody>
+<tr><td>Submit ticket</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td>View ticket</td><td>own</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td>Set category / priority, assign</td><td>–</td><td>✓</td><td>–</td><td>–</td></tr>
+<tr><td>Update status, resolve, flag escalation</td><td>–</td><td>–</td><td>assigned</td><td>–</td></tr>
+<tr><td>Add comment</td><td>–</td><td>✓</td><td>assigned</td><td>–</td></tr>
+<tr><td>View ticket and asset history</td><td>–</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td>Manage assets, users and roles</td><td>–</td><td>–</td><td>–</td><td>✓</td></tr>
+</tbody></table></div>
+<p class="note">The design has no permission table, so this is our reading of the use cases and should be confirmed with the design team.</p>
+
+</section>
 
 </main>
 <footer>Project 2 · Proposed test specification · No tests executed · Source design: <a href="https://sites.google.com/vt.edu/cs5744project1/home">IT Help Desk Ticketing System (Project 1)</a></footer>
